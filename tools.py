@@ -2,7 +2,11 @@ import re
 import wikipedia
 from rag_tool import rag_search
 from langchain_core.tools import tool
+from dotenv import load_dotenv
+load_dotenv()
+from langchain_tavily import TavilySearch
 
+tavily_search = TavilySearch(max_results=3)
 
 @tool
 def calculate( expression: str )->str:
@@ -27,4 +31,4 @@ def wiki_search(query: str)-> str:
     except Exception as e:
         return f"Error: {e}"
 
-tools = [calculate, wiki_search, rag_search]
+tools = [calculate, wiki_search, rag_search, tavily_search]
